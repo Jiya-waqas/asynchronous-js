@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<head>
+    <title>asynchronous in java</title>
+</head>
+<body>
+    <h1>fetch user data</h1>
+<button id="fetchbtn" onclick="fetchUserData(17, 9)">Fetch</button>
+<div id="userData"></div>
+
+<script>
+    async function fetchUserData(a, b) {
+        const response = await new Promise((resolve) => {
+            setTimeout(() => {
+                resolve(a + b);
+            }, 7000)
+        });
+        display(response);
+    }
+    
+    function display(text) {
+        document.getElementById("userData").innerHTML = text;
+    } 
+
+     setTimeout(() => {
+            display("Auto message after 7 seconds")
+        }, 4000)
+
+</script>  
+</body>   
